@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rinae Mudau | Software Engineer Portfolio</title>
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- AOS ANIMATION -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+
+<!-- TYPED JS -->
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+:root{
+--bg:#f8fafc;
+--card:#ffffff;
+--text:#0f172a;
+--secondary:#4f46e5;
+--accent:#22c55e;
+--highlight:#f97316;
+--gray:#64748b;
+--shadow:0 15px 40px rgba(0,0,0,0.08);
+}
+
+.dark-mode{
+--bg:#020617;
+--card:#0f172a;
+--text:#f8fafc;
+--gray:#cbd5e1;
+--shadow:0 15px 40px rgba(0,0,0,0.35);
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.7;
+transition:0.4s;
+overflow-x:hidden;
+}
+
+h1,h2,h3,h4{
+font-family:'Poppins',sans-serif;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+/* LOADER */
+
+#loader{
+position:fixed;
+width:100%;
+height:100vh;
+background:#020617;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.loader-text{
+font-size:2rem;
+font-weight:700;
+color:white;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{opacity:0.4}
+50%{opacity:1}
+100%{opacity:0.4}
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+z-index:1000;
+backdrop-filter:blur(15px);
+background:rgba(255,255,255,0.08);
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.dark-mode nav{
+background:rgba(2,6,23,0.8);
+}
+
+.nav-container{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo{
+font-size:1.7rem;
+font-weight:700;
+color:var(--secondary);
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+align-items:center;
+}
+
+.nav-links a{
+text-decoration:none;
+color:var(--text);
+font-weight:500;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:var(--secondary);
+}
+
+.theme-btn{
+background:var(--secondary);
+color:white;
+border:none;
+padding:10px 14px;
+border-radius:50%;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+background:
+linear-gradient(rgba(2,6,23,0.82),rgba(2,6,23,0.88)),
+url("https://i.ibb.co/xq4Rm5y1/IMG-20251216-WA0003.jpg") center/cover no-repeat;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:500px;
+height:500px;
+background:rgba(79,70,229,0.3);
+border-radius:50%;
+filter:blur(120px);
+top:-100px;
+left:-100px;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+color:white;
+}
+
+.hero img{
+width:180px;
+height:180px;
+object-fit:cover;
+border-radius:50%;
+border:5px solid rgba(255,255,255,0.25);
+margin-bottom:25px;
+box-shadow:0 20px 45px rgba(0,0,0,0.3);
+}
+
+.hero h1{
+font-size:4.5rem;
+margin-bottom:10px;
+}
+
+.typing{
+font-size:1.4rem;
+color:#c7d2fe;
+height:40px;
+font-weight:500;
+}
+
+.hero p{
+max-width:760px;
+margin:20px auto 40px;
+color:#e2e8f0;
+}
+
+.btn{
+padding:15px 38px;
+background:linear-gradient(135deg,var(--secondary),#7c3aed);
+color:white;
+text-decoration:none;
+border-radius:999px;
+display:inline-block;
+margin:10px;
+font-weight:600;
+transition:0.3s;
+box-shadow:0 10px 25px rgba(79,70,229,0.35);
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+.btn-outline{
+background:transparent;
+border:2px solid white;
+}
+
+/* SECTION */
+
+section{
+padding:110px 0;
+}
+
+.section-title{
+font-size:2.8rem;
+text-align:center;
+margin-bottom:70px;
+position:relative;
+}
+
+.section-title::after{
+content:'';
+width:100px;
+height:5px;
+background:var(--secondary);
+position:absolute;
+bottom:-15px;
+left:50%;
+transform:translateX(-50%);
+border-radius:999px;
+}
+
+/* ABOUT */
+
+.about-content{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.about-image{
+position:relative;
+}
+
+.about-image img{
+width:100%;
+height:600px;
+object-fit:cover;
+border-radius:30px;
+box-shadow:var(--shadow);
+}
+
+.about-card{
+position:absolute;
+bottom:30px;
+left:-30px;
+background:var(--card);
+padding:25px;
+border-radius:20px;
+box-shadow:var(--shadow);
+}
+
+.about-card h3{
+font-size:2rem;
+color:var(--secondary);
+}
+
+.about-text p{
+margin-bottom:22px;
+color:var(--gray);
+font-size:1.05rem;
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:60px;
+}
+
+.stat-card{
+background:var(--card);
+padding:35px;
+text-align:center;
+border-radius:25px;
+box-shadow:var(--shadow);
+transition:0.3s;
+}
+
+.stat-card:hover{
+transform:translateY(-8px);
+}
+
+.stat-card h2{
+font-size:3rem;
+color:var(--secondary);
+}
+
+/* SKILLS */
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+}
+
+.skill-box{
+background:var(--card);
+padding:35px;
+border-radius:25px;
+box-shadow:var(--shadow);
+}
+
+.skill{
+margin-bottom:28px;
+}
+
+.skill h4{
+margin-bottom:10px;
+}
+
+.bar{
+height:12px;
+background:#dbeafe;
+border-radius:999px;
+overflow:hidden;
+}
+
+.fill{
+height:100%;
+background:linear-gradient(135deg,var(--secondary),var(--accent));
+border-radius:999px;
+animation:fillAnimation 2s ease;
+}
+
+@keyframes fillAnimation{
+from{width:0}
+}
+
+.java{width:95%}
+.html{width:97%}
+.css{width:95%}
+.js{width:90%}
+.python{width:85%}
+.cpp{width:80%}
+
+/* PROJECTS */
+
+.projects-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+gap:35px;
+}
+
+.project-card{
+background:var(--card);
+border-radius:25px;
+overflow:hidden;
+box-shadow:var(--shadow);
+transition:0.4s;
+}
+
+.project-card:hover{
+transform:translateY(-10px);
+}
+
+.project-card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.project-content{
+padding:30px;
+}
+
+.tech{
+margin-top:15px;
+color:var(--secondary);
+font-weight:600;
+}
+
+/* TIMELINE */
+
+.timeline{
+position:relative;
+max-width:900px;
+margin:auto;
+}
+
+.timeline::after{
+content:'';
+position:absolute;
+width:4px;
+background:var(--secondary);
+top:0;
+bottom:0;
+left:50%;
+margin-left:-2px;
+}
+
+.timeline-item{
+padding:20px 40px;
+position:relative;
+width:50%;
+}
+
+.timeline-item::after{
+content:'';
+position:absolute;
+width:22px;
+height:22px;
+background:var(--accent);
+border-radius:50%;
+top:25px;
+right:-11px;
+}
+
+.left{left:0}
+.right{left:50%}
+.right::after{left:-11px}
+
+.timeline-content{
+background:var(--card);
+padding:25px;
+border-radius:20px;
+box-shadow:var(--shadow);
+}
+
+/* CONTACT */
+
+.contact-form{
+max-width:750px;
+margin:auto;
+background:var(--card);
+padding:45px;
+border-radius:30px;
+box-shadow:var(--shadow);
+}
+
+.form-group{
+margin-bottom:22px;
+}
+
+input,textarea{
+width:100%;
+padding:16px;
+border:none;
+border-radius:15px;
+background:#e2e8f0;
+font-size:1rem;
+}
+
+.dark-mode input,
+.dark-mode textarea{
+background:#1e293b;
+color:white;
+}
+
+textarea{
+height:160px;
+resize:none;
+}
+
+/* FOOTER */
+
+footer{
+background:#020617;
+color:white;
+text-align:center;
+padding:50px 20px;
+}
+
+.social-links{
+margin-top:20px;
+}
+
+.social-links a{
+color:white;
+font-size:1.7rem;
+margin:0 12px;
+transition:0.3s;
+}
+
+.social-links a:hover{
+color:var(--secondary);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:3rem;
+}
+
+.about-content{
+grid-template-columns:1fr;
+}
+
+.timeline::after{
+left:20px;
+}
+
+.timeline-item{
+width:100%;
+padding-left:70px;
+padding-right:25px;
+}
+
+.timeline-item::after{
+left:10px;
+}
+
+.right{
+left:0;
+}
+
+.nav-links{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+
+<div id="loader">
+<div class="loader-text">RINAE MUDAU</div>
+</div>
+
+<!-- NAVBAR -->
+
+<nav>
+<div class="container nav-container">
+
+<div class="logo">Rinae Mudau</div>
+
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#timeline">Journey</a>
+<a href="#contact">Contact</a>
+
+<button class="theme-btn" onclick="toggleMode()">
+<i class="fas fa-moon"></i>
+</button>
+
+</div>
+
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="container hero-content" data-aos="zoom-in">
+
+<img src="https://i.ibb.co/QFCPNM81/IMG-20251216-WA0010.jpg" alt="Rinae Mudau">
+
+<h1>Rinae Mudau</h1>
+
+<div class="typing">
+<span id="typed"></span>
+</div>
+
+<p>
+Final-Year Computer Science & Mathematics Student at the University of Venda.
+Passionate about software engineering, innovation, and digital solutions.
+</p>
+
+<a href="#projects" class="btn">Explore My Work</a>
+<a href="#" class="btn btn-outline">Download CV</a>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<div class="container">
+
+<h2 class="section-title" data-aos="fade-up">About Me</h2>
+
+<div class="about-content">
+
+<div class="about-image" data-aos="fade-right">
+
+<img src="https://i.ibb.co/QFCPNM81/IMG-20251216-WA0010.jpg" alt="Rinae">
+
+<div class="about-card">
+<h3>3+</h3>
+<p>Years Experience</p>
+</div>
+
+</div>
+
+<div class="about-text" data-aos="fade-left">
+
+<p>
+I am a passionate software developer, innovator, tutor, and problem solver currently pursuing a Bachelor of Science in Computer Science & Mathematics.
+</p>
+
+<p>
+I specialize in Java development, web technologies, UI design, and digital innovation.
+</p>
+
+<p>
+My dream is to become a world-class software engineer contributing to impactful global technology solutions.
+</p>
+
+<a href="#contact" class="btn">Let's Connect</a>
+
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card" data-aos="fade-up">
+<h2>10+</h2>
+<p>Projects Completed</p>
+</div>
+
+<div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+<h2>5+</h2>
+<p>Awards Won</p>
+</div>
+
+<div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+<h2>100+</h2>
+<p>Students Helped</p>
+</div>
+
+<div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+<h2>3+</h2>
+<p>Years Experience</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<div class="container">
+
+<h2 class="section-title" data-aos="fade-up">Technical Skills</h2>
+
+<div class="skills-grid">
+
+<div class="skill-box" data-aos="zoom-in">
+
+<div class="skill">
+<h4>Java</h4>
+<div class="bar"><div class="fill java"></div></div>
+</div>
+
+<div class="skill">
+<h4>HTML</h4>
+<div class="bar"><div class="fill html"></div></div>
+</div>
+
+<div class="skill">
+<h4>CSS</h4>
+<div class="bar"><div class="fill css"></div></div>
+</div>
+
+</div>
+
+<div class="skill-box" data-aos="zoom-in" data-aos-delay="150">
+
+<div class="skill">
+<h4>JavaScript</h4>
+<div class="bar"><div class="fill js"></div></div>
+</div>
+
+<div class="skill">
+<h4>Python</h4>
+<div class="bar"><div class="fill python"></div></div>
+</div>
+
+<div class="skill">
+<h4>C++</h4>
+<div class="bar"><div class="fill cpp"></div></div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<div class="container">
+
+<h2 class="section-title" data-aos="fade-up">Projects</h2>
+
+<div class="projects-grid">
+
+<div class="project-card" data-aos="fade-up">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+<div class="project-content">
+<h3>Student Gradebook System</h3>
+<p>Java-based system for managing student grades and reports.</p>
+<div class="tech">Java • JavaFX • OOP</div>
+</div>
+</div>
+
+<div class="project-card" data-aos="fade-up" data-aos-delay="150">
+<img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1200&auto=format&fit=crop">
+<div class="project-content">
+<h3>Online Store Website</h3>
+<p>Modern responsive e-commerce website with elegant UI.</p>
+<div class="tech">HTML • CSS • JavaScript</div>
+</div>
+</div>
+
+<div class="project-card" data-aos="fade-up" data-aos-delay="300">
+<img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop">
+<div class="project-content">
+<h3>Budget Management System</h3>
+<p>Financial application for tracking expenses and income.</p>
+<div class="tech">Java • Collections • OOP</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TIMELINE -->
+
+<section id="timeline">
+
+<div class="container">
+
+<h2 class="section-title" data-aos="fade-up">My Journey</h2>
+
+<div class="timeline">
+
+<div class="timeline-item left" data-aos="fade-right">
+<div class="timeline-content">
+<h3>2023</h3>
+<p>Started Computer Science journey at the University of Venda.</p>
+</div>
+</div>
+
+<div class="timeline-item right" data-aos="fade-left">
+<div class="timeline-content">
+<h3>2024</h3>
+<p>Became a Peer Educator and tutor.</p>
+</div>
+</div>
+
+<div class="timeline-item left" data-aos="fade-right">
+<div class="timeline-content">
+<h3>2025</h3>
+<p>Won hackathons and built impactful projects.</p>
+</div>
+</div>
+
+<div class="timeline-item right" data-aos="fade-left">
+<div class="timeline-content">
+<h3>2026</h3>
+<p>Final-Year student focusing on software engineering and innovation.</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="container">
+
+<h2 class="section-title" data-aos="fade-up">Contact Me</h2>
+
+<form class="contact-form" data-aos="zoom-in">
+
+<div class="form-group">
+<input type="text" placeholder="Your Name">
+</div>
+
+<div class="form-group">
+<input type="email" placeholder="Your Email">
+</div>
+
+<div class="form-group">
+<textarea placeholder="Your Message"></textarea>
+</div>
+
+<button class="btn">Send Message</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>Rinae Mudau</h2>
+
+<p>Software Engineer • Innovator • Problem Solver</p>
+
+<div class="social-links">
+<a href="#"><i class="fab fa-linkedin"></i></a>
+<a href="#"><i class="fab fa-github"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+</div>
+
+<p style="margin-top:20px;">
+© 2026 All Rights Reserved
+</p>
+
+</footer>
+
+<!-- AOS -->
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+duration:1200,
+once:true
+});
+
+// TYPING EFFECT
+
+var typed = new Typed('#typed', {
+strings: [
+'Software Engineer',
+'Java Developer',
+'Frontend Developer',
+'Hackathon Winner',
+'Problem Solver'
+],
+typeSpeed:70,
+backSpeed:50,
+loop:true
+});
+
+// DARK MODE
+
+function toggleMode(){
+document.body.classList.toggle('dark-mode');
+}
+
+// LOADER
+
+window.addEventListener('load',function(){
+setTimeout(function(){
+document.getElementById('loader').style.display='none';
+},1800)
+});
+
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
